@@ -17,6 +17,7 @@ config/features=PackedStringArray("4.7", "GL Compatibility")
 [autoload]
 
 GameManager="*res://src/autoload/game_manager.gd"
+MCPGameBridge="res://addons/godot_mcp/game_bridge/mcp_game_bridge.gd"
 
 [display]
 
@@ -25,11 +26,19 @@ window/size/viewport_height=1280
 window/stretch/mode="canvas_items"
 window/handheld/orientation="portrait"
 
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/godot_mcp/plugin.cfg")
+
+[godot_mcp]
+
+bind_mode=0
+custom_bind_ip=""
+port_override_enabled=false
+port_override=6550
+
 [input_devices]
 
-; Lets mouse clicks generate touch events on desktop, so the single-finger half of local 1v1's
-; per-zone targeting logic can be sanity-checked here — real simultaneous two-finger input still
-; needs the actual iOS build to verify.
 pointing/emulate_touch_from_mouse=true
 
 [physics]
