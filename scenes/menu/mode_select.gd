@@ -5,6 +5,7 @@ extends Control
 @onready var back_button: Button = $BackButton
 
 func _ready() -> void:
+	theme = UIStyle.theme()
 	vs_ai_button.pressed.connect(_on_vs_ai_pressed)
 	local_1v1_button.pressed.connect(_on_local_1v1_pressed)
 	back_button.pressed.connect(_on_back_pressed)

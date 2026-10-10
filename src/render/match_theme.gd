@@ -22,13 +22,14 @@ var debug_text_color: Color = Color(0.42, 0.42, 0.48, 1) # only the small perf/d
 ## lowest-contrast, lowest-effort-to-read option of the three — a safe default.
 static func minimal() -> MatchTheme:
 	var t := MatchTheme.new()
-	t.background_color = Color(0.98, 0.96, 0.92, 1)
-	t.border_color = Color(0.55, 0.52, 0.48, 1)
-	t.goal_color = Color(0.92, 0.55, 0.6, 1)
-	t.bar_color = Color(0.45, 0.58, 0.58, 1)
-	t.pivot_color = Color(0.75, 0.35, 0.35, 1)
+	t.background_color = UIStyle.PAPER
+	t.border_color = Color(0.80, 0.78, 0.74, 1)
+	t.goal_color = UIStyle.ACCENT
+	t.bar_color = Color(0.20, 0.27, 0.34, 1)
+	t.pivot_color = UIStyle.ACCENT
 	t.ball_style = BallView.BallStyle.MINIMAL
-	t.ball_fill_color = Color(0.3, 0.32, 0.38, 1)
+	t.ball_fill_color = UIStyle.INK
+	t.debug_text_color = UIStyle.MUTED
 	return t
 
 ## Flat muted pitch green — deliberately NOT a mowed-stripe gradient, which creates visual

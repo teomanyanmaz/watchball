@@ -13,18 +13,38 @@ extends Control
 @onready var theme_left_button: Button = $ThemeLeftButton
 @onready var theme_right_button: Button = $ThemeRightButton
 @onready var back_button: Button = $BackButton
+@onready var reduce_motion_button: Button = $ReduceMotionButton
+@onready var haptics_button: Button = $HapticsButton
 
 func _ready() -> void:
+	theme = UIStyle.theme()
 	difficulty_left_button.pressed.connect(_on_difficulty_step.bind(-1))
 	difficulty_right_button.pressed.connect(_on_difficulty_step.bind(1))
 	volume_slider.value_changed.connect(_on_volume_changed)
 	theme_left_button.pressed.connect(_on_theme_step.bind(-1))
 	theme_right_button.pressed.connect(_on_theme_step.bind(1))
 	back_button.pressed.connect(_on_back_pressed)
+	reduce_motion_button.pressed.connect(_on_reduce_motion_pressed)
+	haptics_button.pressed.connect(_on_haptics_pressed)
 
 	volume_slider.value = GameManager.master_volume
 	_refresh_difficulty_label()
 	_refresh_theme_label()
+	_refresh_toggles()
+
+func _on_reduce_motion_pressed() -> void:
+	GameManager.reduce_motion = not GameManager.reduce_motion
+	GameManager.save_settings()
+	_refresh_toggles()
+
+func _on_haptics_pressed() -> void:
+	GameManager.haptics_on = not GameManager.haptics_on
+	GameManager.save_settings()
+	_refresh_toggles()
+
+func _refresh_toggles() -> void:
+	reduce_motion_button.text = "Reduce motion: %s" % ("On" if GameManager.reduce_motion else "Off")
+	haptics_button.text = "Haptics: %s" % ("On" if GameManager.haptics_on else "Off")
 
 func _on_difficulty_step(step: int) -> void:
 	GameManager.cycle_difficulty(step)

@@ -28,38 +28,58 @@ script = ExtResource("4")
 
 [node name="DebugLabel" type="Label" parent="."]
 position = Vector2(16, 16)
-theme_override_colors/font_color = Color(0.42, 0.42, 0.48, 1)
+size = Vector2(440, 24)
+theme_type_variation = &"Caption"
 theme_override_font_sizes/font_size = 16
 text = "speed: 0   fps: 0"
 
 [node name="ScoreLabel" type="Label" parent="."]
-position = Vector2(0, 80)
-size = Vector2(720, 50)
-theme_override_colors/font_color = Color(0.1, 0.1, 0.14, 1)
-theme_override_font_sizes/font_size = 32
+position = Vector2(0, 70)
+size = Vector2(720, 60)
+theme_override_font_sizes/font_size = 48
 horizontal_alignment = 1
-text = "0  :  0"
+text = "0 : 0"
 
-[node name="StatusBackground" type="ColorRect" parent="."]
-position = Vector2(60, 655)
-size = Vector2(600, 130)
-color = Color(0.95, 0.95, 0.97, 0.82)
+[node name="StatusBackground" type="Panel" parent="."]
+position = Vector2(110, 640)
+size = Vector2(500, 150)
+theme_type_variation = &"Card"
 
 [node name="StatusLabel" type="Label" parent="."]
-position = Vector2(0, 668)
-size = Vector2(720, 50)
-theme_override_colors/font_color = Color(0.85, 0.2, 0.5, 1)
-theme_override_font_sizes/font_size = 32
+position = Vector2(110, 668)
+size = Vector2(500, 50)
+theme_type_variation = &"Headline"
+theme_override_font_sizes/font_size = 34
 horizontal_alignment = 1
 text = ""
 
 [node name="SubStatusLabel" type="Label" parent="."]
-position = Vector2(0, 724)
-size = Vector2(720, 36)
-theme_override_colors/font_color = Color(0.42, 0.42, 0.48, 1)
-theme_override_font_sizes/font_size = 20
+position = Vector2(110, 730)
+size = Vector2(500, 36)
+theme_type_variation = &"Caption"
 horizontal_alignment = 1
 text = ""
+
+[node name="PauseButton" type="Button" parent="."]
+position = Vector2(606, 16)
+size = Vector2(98, 48)
+theme_type_variation = &"GhostButton"
+theme_override_font_sizes/font_size = 22
+text = "II"
+
+[node name="RematchButton" type="Button" parent="."]
+position = Vector2(170, 880)
+size = Vector2(380, 96)
+visible = false
+theme_override_font_sizes/font_size = 32
+text = "REMATCH"
+
+[node name="MenuButton" type="Button" parent="."]
+position = Vector2(170, 996)
+size = Vector2(380, 70)
+visible = false
+theme_type_variation = &"GhostButton"
+text = "Menu"
 
 [node name="PauseOverlay" type="Control" parent="."]
 position = Vector2(0, 0)
@@ -69,24 +89,27 @@ visible = false
 [node name="PauseDim" type="ColorRect" parent="PauseOverlay"]
 position = Vector2(0, 0)
 size = Vector2(720, 1280)
-color = Color(0, 0, 0, 0.55)
+color = Color(0.118, 0.137, 0.188, 0.6)
 
 [node name="PauseLabel" type="Label" parent="PauseOverlay"]
-position = Vector2(0, 420)
-size = Vector2(720, 60)
+position = Vector2(0, 470)
+size = Vector2(720, 70)
+theme_type_variation = &"Headline"
 theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_font_sizes/font_size = 48
 horizontal_alignment = 1
-text = "PAUSED"
+text = "Paused"
 
 [node name="ResumeButton" type="Button" parent="PauseOverlay"]
-position = Vector2(200, 560)
-size = Vector2(320, 90)
-theme_override_font_sizes/font_size = 30
+position = Vector2(170, 580)
+size = Vector2(380, 96)
+theme_override_font_sizes/font_size = 32
 text = "RESUME"
 
 [node name="QuitButton" type="Button" parent="PauseOverlay"]
-position = Vector2(200, 670)
-size = Vector2(320, 80)
-theme_override_font_sizes/font_size = 26
-text = "QUIT TO MENU"
+position = Vector2(170, 696)
+size = Vector2(380, 70)
+theme_type_variation = &"GhostButton"
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+text = "Quit to menu"

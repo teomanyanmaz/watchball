@@ -12,6 +12,7 @@ extends Control
 @onready var settings_button: Button = $SettingsButton
 
 func _ready() -> void:
+	theme = UIStyle.theme()
 	play_button.pressed.connect(_on_play_pressed)
 	settings_button.pressed.connect(_on_settings_pressed)
 

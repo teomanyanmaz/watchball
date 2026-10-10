@@ -28,6 +28,9 @@ enum GameMode { VS_AI, LOCAL_1V1 }
 var difficulty: Difficulty = Difficulty.MEDIUM
 var master_volume: float = 1.0 # 0.0..1.0 linear; applied to the Master audio bus
 var theme: VisualTheme = VisualTheme.MINIMAL
+var reduce_motion: bool = false # turns off screen shake, goal flash and ball trail
+var haptics_on: bool = true
+var hint_seen: bool = false # the first-match "drag to aim" hint, shown once
 var game_mode: GameMode = GameMode.VS_AI
 
 ## Industry-standard scope for a settings file: a small local config, no account/cloud sync —
@@ -95,6 +98,9 @@ func save_settings() -> void:
 	config.set_value("settings", "difficulty", difficulty)
 	config.set_value("settings", "master_volume", master_volume)
 	config.set_value("settings", "theme", theme)
+	config.set_value("settings", "reduce_motion", reduce_motion)
+	config.set_value("settings", "haptics_on", haptics_on)
+	config.set_value("settings", "hint_seen", hint_seen)
 	config.save(SETTINGS_PATH)
 
 ## Missing file / unreadable / corrupt all fall through to the compiled-in defaults above —
@@ -107,6 +113,9 @@ func load_settings() -> void:
 	difficulty = clampi(config.get_value("settings", "difficulty", difficulty), 0, Difficulty.size() - 1) as Difficulty
 	master_volume = clampf(config.get_value("settings", "master_volume", master_volume), 0.0, 1.0)
 	theme = clampi(config.get_value("settings", "theme", theme), 0, VisualTheme.size() - 1) as VisualTheme
+	reduce_motion = config.get_value("settings", "reduce_motion", reduce_motion)
+	haptics_on = config.get_value("settings", "haptics_on", haptics_on)
+	hint_seen = config.get_value("settings", "hint_seen", hint_seen)
 
 func _ready() -> void:
 	load_settings()
