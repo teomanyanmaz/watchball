@@ -13,6 +13,7 @@ config_version=5
 config/name="Watchball"
 run/main_scene="res://scenes/menu/main_menu.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
+config/icon="res://assets/icon.png"
 
 [autoload]
 
